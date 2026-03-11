@@ -8,7 +8,6 @@ import pages.HomePage;
 import pages.LoginPage;
 
 public class LoginTest extends BaseTest {
-    HomePage home = new HomePage();
 
     @Test
     void loginTest() {

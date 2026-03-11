@@ -8,6 +8,8 @@ import static io.appium.java_client.AppiumBy.accessibilityId;
 
 import org.openqa.selenium.By;
 
+import components.Alert;
+
 public class LoginPage {
 
     SelenideAppiumElement email = $(accessibilityId("input-email"));
@@ -15,12 +17,7 @@ public class LoginPage {
     SelenideAppiumElement password = $(accessibilityId("input-password"));
 
     SelenideAppiumElement loginButton = $(accessibilityId("button-LOGIN"));
-
-    SelenideAppiumElement alertTitle = $(By.id("com.wdiodemoapp:id/alert_title"));
-
-    SelenideAppiumElement alertMessage = $(By.id("android:id/message"));
-
-    SelenideAppiumElement alertOkButton = $(By.id("android:id/button1"));
+    Alert alert = new Alert();
 
     public LoginPage login(String emailValue, String passwordValue) {
 
@@ -33,9 +30,8 @@ public class LoginPage {
 
     public void checkSuccessAlert() {
 
-        alertTitle.shouldHave(text("Success"));
-        alertMessage.shouldHave(text("You are logged in!"));
-        alertOkButton.click();
-        alertTitle.should(disappear);
+        alert.shouldHaveTitle("Success")
+                .shouldHaveMessage("You are logged in!")
+                .close();
     }
 }

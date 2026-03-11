@@ -8,13 +8,13 @@ import com.codeborne.selenide.appium.SelenideAppiumElement;
 import org.openqa.selenium.By;
 
 public class Alert {
-    private SelenideAppiumElement title =
+    private final SelenideAppiumElement title =
             $(By.id("com.wdiodemoapp:id/alert_title"));
 
-    private SelenideAppiumElement message =
+    private final SelenideAppiumElement message =
             $(By.id("android:id/message"));
 
-    private SelenideAppiumElement okBtn =
+    private final SelenideAppiumElement okBtn =
             $(By.id("android:id/button1"));
 
     public Alert shouldHaveTitle(String text) {

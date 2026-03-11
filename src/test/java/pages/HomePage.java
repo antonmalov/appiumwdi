@@ -1,12 +1,14 @@
 package pages;
 
-import elements.BaseElement;
+import static com.codeborne.selenide.appium.SelenideAppium.$;
+
+import com.codeborne.selenide.appium.SelenideAppiumElement;
 import io.appium.java_client.AppiumBy;
 
 
 public class HomePage {
 
-    BaseElement loginButton = new BaseElement(AppiumBy.accessibilityId("Login"));
+    SelenideAppiumElement loginButton = $(AppiumBy.accessibilityId("Login"));
 
     public LoginPage openLogin() {
         loginButton.tap();
